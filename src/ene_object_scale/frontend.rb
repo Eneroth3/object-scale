@@ -4,6 +4,7 @@ module Eneroth
   module ObjectScale
     Sketchup.require "#{PLUGIN_ROOT}/vendor/scale"
     Sketchup.require "#{PLUGIN_ROOT}/selection_observer_wrapper"
+    require "json"
 
     # User interface for setting scale for selected groups and components.
     module Frontend
@@ -56,11 +57,11 @@ module Eneroth
         scale = ObjectScale.scale
         # Format scale, e.g. 0.01149425287356322 to 1:87.
         scale = Scale.new(scale) if scale
-        @dialog.execute_script("updateFields('#{scale}');")
+        @dialog.execute_script("updateFields(#{scale.to_s.to_json});")
 
         return unless ObjectScale.selected_instances.empty?
 
-        @dialog.execute_script("displayMessage(#{INVALID_SEL.inspect});")
+        @dialog.execute_script("displayMessage(#{INVALID_SEL.to_json});")
       end
 
       # Private
